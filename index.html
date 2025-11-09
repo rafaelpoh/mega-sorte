@@ -1,18 +1,40 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-    <title>Meguinha</title>
+    <title>Mega Sorte</title>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Domine:wght@700&family=Edu+SA+Beginner&family=PT+Serif:ital@1&display=swap"
         rel="stylesheet">
-        <link rel="stylesheet" href="./skin.css">
+    <link rel="stylesheet" href="./skin.css">
 </head>
 
 <body>
-    <img class="img" src="./icone/botao.jpg">
+    <div class="container">
+        <header>
+            <h1>Mega Sorte</h1>
+            <p>Gerador de números para a Mega-Sena</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <img class="img" src="./icone/botao.jpg" alt="Trevo de quatro folhas">
+                <div class="card-content">
+                    <label for="numeros">Quantidade de números (6 a 20):</label>
+                    <input type="number" id="numeros" min="6" max="20" value="6">
+                    <button id="gerar">Gerar Jogo</button>
+                </div>
+            </div>
+            <div id="resultado">
+                <h2>Seus números da sorte:</h2>
+                <div id="numeros-sorteados"></div>
+            </div>
+        </main>
+    </div>
     <script src="script.js"></script>
 </body>
 

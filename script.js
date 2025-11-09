@@ -1,23 +1,32 @@
-function sortearNumero() {
-    do{
-        var numero = Math.floor(Math.random() * 60.5);
-    } while(numero < 1 && numero > 60);
-    return numero;
-}
+document.getElementById('gerar').addEventListener('click', function () {
+    const quantidadeInput = document.getElementById('numeros');
+    const quantidade = parseInt(quantidadeInput.value);
 
-function testaNumero(numeroRnd, mega) {
-    for (var i = 0; i < mega.length; i++) {
-        if (numeroRnd == mega[i]) {
-            return sortearNumero();
-        }
+    if (quantidade < 6 || quantidade > 20) {
+        alert('Por favor, insira uma quantidade de números entre 6 e 20.');
+        return;
     }
-    return numeroRnd;
-}
-var numerosJogo = parseInt(prompt('Informe quantos números deseja jogar na mega (max 20)'));
-var mega = new Array(numerosJogo).fill(0);
 
-for (i = 0; i < numerosJogo; i++) {
-    mega[i] = testaNumero(sortearNumero(), mega);
+    const mega = gerarNumeros(quantidade);
+    exibirNumeros(mega);
+});
+
+function gerarNumeros(quantidade) {
+    const numeros = new Set();
+    while (numeros.size < quantidade) {
+        const numeroSorteado = Math.floor(Math.random() * 60) + 1;
+        numeros.add(numeroSorteado);
+    }
+    return Array.from(numeros).sort((a, b) => a - b);
 }
-mega.sort();
-alert(mega);
+
+function exibirNumeros(numeros) {
+    const container = document.getElementById('numeros-sorteados');
+    container.innerHTML = ''; 
+    numeros.forEach(numero => {
+        const div = document.createElement('div');
+        div.className = 'numero';
+        div.textContent = numero.toString().padStart(2, '0');
+        container.appendChild(div);
+    });
+}
